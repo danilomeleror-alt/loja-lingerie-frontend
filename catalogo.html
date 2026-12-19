@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo | Lingerie Rany</title>
+  <link rel="stylesheet" href="css/catalogo.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Lingerie <span>Rany</span></div>
+    <nav class="nav-links">
+      <span id="boas-vindas"></span>
+      <button id="btn-novo-produto" class="btn-admin hidden">+ Novo Produto</button>
+      <a href="index.html" id="link-login">Entrar</a>
+      <button id="btn-sair" class="btn-secundario hidden">Sair</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="cabecalho-vitrine">
+      <span class="tag-colecao">COLEÇÃO 2026</span>
+      <h1>Nossa Coleção</h1>
+      <p>Conforto, sofisticação e confiança desenhados para cada detalhe do seu dia.</p>
+    </section>
+
+    <!-- Filtros rápidos por categoria -->
+    <div class="filtros-categorias">
+      <button class="btn-filtro ativo" data-categoria="Todas">Todas as Peças</button>
+      <button class="btn-filtro" data-categoria="Conjuntos">Conjuntos</button>
+      <button class="btn-filtro" data-categoria="Sutiãs">Sutiãs</button>
+      <button class="btn-filtro" data-categoria="Calcinhas">Calcinhas</button>
+      <button class="btn-filtro" data-categoria="Pijamas">Pijamas</button>
+      <button class="btn-filtro" data-categoria="Bodies">Bodies</button>
+    </div>
+
+    <section id="grade-produtos" class="grade-produtos">
+      <p>Carregando catálogo...</p>
+    </section>
+  </main>
+
+  <!-- Modal de Cadastro / Edição (Exclusivo Admin) -->
+  <div id="modal-produto" class="modal hidden">
+    <div class="modal-conteudo">
+      <div class="modal-topo">
+        <h2 id="modal-titulo">Cadastrar Novo Produto</h2>
+        <button id="fechar-modal" class="btn-fechar">&times;</button>
+      </div>
+
+      <form id="form-produto">
+        <input type="hidden" id="produto-id" />
+
+        <label for="nome">Nome da Peça *</label>
+        <input type="text" id="nome" placeholder="Ex: Conjunto Renda Rubi" required />
+
+        <div class="linha-dupla">
+          <div>
+            <label for="preco">Preço (R$) *</label>
+            <input type="number" id="preco" step="0.01" placeholder="89.90" required />
+          </div>
+          <div>
+            <label for="estoque">Estoque *</label>
+            <input type="number" id="estoque" value="10" required />
+          </div>
+        </div>
+
+        <div class="linha-dupla">
+          <div>
+            <label for="categoria">Categoria *</label>
+            <select id="categoria" required>
+              <option value="Conjuntos">Conjuntos</option>
+              <option value="Sutiãs">Sutiãs</option>
+              <option value="Calcinhas">Calcinhas</option>
+              <option value="Pijamas">Pijamas</option>
+              <option value="Bodies">Bodies</option>
+            </select>
+          </div>
+          <div>
+            <label for="tamanhos">Tamanhos *</label>
+            <input type="text" id="tamanhos" placeholder="P, M, G, GG" required />
+          </div>
+        </div>
+
+        <label for="cor">Cor</label>
+        <input type="text" id="cor" placeholder="Ex: Vinho, Preto, Branco" />
+
+        <label for="imagem_url">URL da Foto (ou caminho img/foto.jpg)</label>
+        <input type="text" id="imagem_url" placeholder="https://... ou img/conjunto1.jpg" />
+
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" rows="3" placeholder="Detalhes do tecido, renda, bojo..."></textarea>
+
+        <button type="submit" class="btn-salvar">Salvar Produto</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/catalogo.js"></script>
+</body>
+</html>

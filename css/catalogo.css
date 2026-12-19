@@ -1,0 +1,418 @@
+@import url('https://googleapis.com');
+
+:root {
+  --vinho-escuro: #4a0e22;
+  --vinho-principal: #6b1d35;
+  --vinho-hover: #852442;
+  --dourado: #d4af37;
+  --fundo-creme: #faf6f7;
+  --texto-escuro: #23181b;
+  --texto-suave: #6e5d62;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  background-color: var(--fundo-creme);
+  color: var(--texto-escuro);
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Navbar com gradiente da marca */
+.navbar {
+  background: linear-gradient(135deg, var(--vinho-escuro) 0%, var(--vinho-principal) 100%);
+  color: #fff;
+  padding: 1.1rem 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(74, 14, 34, 0.2);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.logo span {
+  font-style: italic;
+  font-weight: 500;
+  color: #f3d5de;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+#boas-vindas {
+  font-size: 0.9rem;
+  color: #f7e4ea;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background 0.3s ease;
+}
+
+.nav-links a:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.btn-admin {
+  background: linear-gradient(135deg, #e5c158, var(--dourado));
+  color: #2b1a02;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-admin:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.45);
+}
+
+.btn-secundario {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-secundario:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #fff;
+}
+
+/* Banner Superior */
+.cabecalho-vitrine {
+  text-align: center;
+  padding: 3rem 20px 2rem;
+  animation: fadeDown 0.7s ease-out;
+}
+
+.tag-colecao {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--vinho-principal);
+  background: #f2dfe5;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.cabecalho-vitrine h1 {
+  font-family: 'Playfair Display', serif;
+  color: var(--vinho-escuro);
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+}
+
+.cabecalho-vitrine p {
+  color: var(--texto-suave);
+  font-size: 1.05rem;
+}
+
+/* Filtros de Categoria */
+.filtros-categorias {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 2.5rem;
+}
+
+.btn-filtro {
+  background: #fff;
+  border: 1px solid #e6d5da;
+  color: var(--texto-escuro);
+  padding: 8px 18px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-filtro:hover,
+.btn-filtro.ativo {
+  background: var(--vinho-principal);
+  color: #fff;
+  border-color: var(--vinho-principal);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(107, 29, 53, 0.2);
+}
+
+/* Grade de Produtos */
+.container {
+  max-width: 1240px;
+  margin: 0 auto 4rem;
+  padding: 0 24px;
+}
+
+.grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 28px;
+}
+
+/* Card com Animação de Entrada e Zoom na Imagem */
+.card-produto {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #f0e4e8;
+  box-shadow: 0 6px 18px rgba(74, 14, 34, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.card-produto:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 32px rgba(74, 14, 34, 0.12);
+}
+
+.img-wrapper {
+  width: 100%;
+  height: 310px;
+  overflow: hidden;
+  background-color: #f3e8eb;
+  position: relative;
+}
+
+.card-produto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-produto:hover img {
+  transform: scale(1.07);
+}
+
+.card-info {
+  padding: 20px;
+}
+
+.badge-categoria {
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--vinho-principal);
+  font-weight: 700;
+}
+
+.card-info h3 {
+  font-family: 'Playfair Display', serif;
+  margin: 6px 0 8px;
+  font-size: 1.25rem;
+  color: var(--texto-escuro);
+}
+
+.detalhes {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  margin-bottom: 14px;
+}
+
+.preco {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--vinho-escuro);
+  margin-bottom: 16px;
+}
+
+.btn-comprar {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, var(--vinho-principal), var(--vinho-escuro));
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.2s ease;
+}
+
+.btn-comprar:hover {
+  opacity: 0.92;
+  transform: scale(0.99);
+}
+
+.acoes-admin {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #e6d5da;
+}
+
+.btn-editar, .btn-excluir {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: filter 0.2s ease;
+}
+
+.btn-editar {
+  background-color: #edf2f7;
+  color: #2d3748;
+}
+
+.btn-excluir {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.btn-editar:hover, .btn-excluir:hover {
+  filter: brightness(0.95);
+}
+
+/* Modal Animado */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 10, 18, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 200;
+  animation: fadeIn 0.25s ease;
+}
+
+.modal-conteudo {
+  background: #fff;
+  padding: 28px;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  animation: scaleUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-topo h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--vinho-escuro);
+}
+
+.btn-fechar {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: var(--texto-suave);
+  cursor: pointer;
+}
+
+form label {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--texto-escuro);
+}
+
+form input, form select, form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 5px;
+  border: 1px solid #dccad0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+
+form input:focus, form select:focus, form textarea:focus {
+  outline: none;
+  border-color: var(--vinho-principal);
+}
+
+.linha-dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn-salvar {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  background: var(--vinho-principal);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Keyframes de Animações */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}

@@ -1,0 +1,342 @@
+:root {
+  --bg-page: #fbf8f7;
+  --bg-card: #ffffff;
+  --wine-dark: #3b0d1b;
+  --wine-primary: #6d1a36;
+  --wine-hover: #521127;
+  --rose-soft: #f5e6e8;
+  --gold-accent: #c59b6d;
+  --text-main: #24181c;
+  --text-muted: #756268;
+  --border-color: #e6d7db;
+  --success: #1b7a46;
+  --error: #b82538;
+  --radius: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* Layout Split Screen */
+.auth-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  min-height: 100vh;
+}
+
+/* Painel Esquerdo (Identidade Editorial) */
+.brand-panel {
+  position: relative;
+  background: linear-gradient(145deg, #2b0813 0%, #5e152e 55%, #8a2846 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem;
+  overflow: hidden;
+}
+
+.brand-panel::before {
+  content: '';
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  top: -120px;
+  left: -120px;
+}
+
+.brand-content {
+  position: relative;
+  z-index: 2;
+  max-width: 440px;
+}
+
+.brand-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-accent);
+  border: 1px solid rgba(197, 155, 109, 0.4);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 1.5rem;
+}
+
+.brand-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.6rem;
+  font-weight: 600;
+  line-height: 1.05;
+  margin-bottom: 1.25rem;
+}
+
+.brand-logo span {
+  font-style: italic;
+  font-weight: 400;
+  color: #f3cfd8;
+}
+
+.brand-quote {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 2.5rem;
+}
+
+.brand-badges {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: #f8dfe5;
+}
+
+/* Painel Direito (Formulários) */
+.form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  overflow-y: auto;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 560px;
+  background: var(--bg-card);
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(59, 13, 27, 0.06);
+  border: 1px solid var(--border-color);
+}
+
+/* Abas Login / Cadastro */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--rose-soft);
+  padding: 0.35rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.75rem;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  padding: 0.75rem;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.tab-btn.active {
+  background: var(--bg-card);
+  color: var(--wine-primary);
+  box-shadow: 0 4px 12px rgba(59, 13, 27, 0.08);
+}
+
+.auth-form {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.auth-form.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: var(--wine-dark);
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Inputs e Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.input-group {
+  margin-bottom: 1rem;
+}
+
+.input-group label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.4rem;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--wine-primary);
+  box-shadow: 0 0 0 3px rgba(109, 26, 54, 0.12);
+}
+
+.input-group input[readonly] {
+  background-color: #f6f1f2;
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+/* Regras de Senha Forte */
+.password-rules {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem 1rem;
+  background: #fdf9fa;
+  border: 1px solid var(--border-color);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.25rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.password-rules li.valid {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.divider {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--wine-primary);
+  margin: 1.25rem 0 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Termos de Uso */
+.terms-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  margin: 1.2rem 0 1.5rem;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.terms-check input {
+  margin-top: 0.2rem;
+  accent-color: var(--wine-primary);
+}
+
+.terms-check a {
+  color: var(--wine-primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Botão Principal */
+.btn-primary {
+  width: 100%;
+  padding: 0.95rem;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--wine-primary);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.1s;
+}
+
+.btn-primary:hover {
+  background: var(--wine-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.99);
+}
+
+/* Caixa de Feedback (Erros / Sucesso) */
+.feedback-box {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  font-size: 0.86rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.45;
+}
+
+.feedback-box.hidden {
+  display: none;
+}
+
+.feedback-box.error {
+  background: #fdebec;
+  color: var(--error);
+  border: 1px solid #f5c2c7;
+}
+
+.feedback-box.success {
+  background: #e8f7ef;
+  color: var(--success);
+  border: 1px solid #b7e4c7;
+}
+
+/* Responsividade */
+@media (max-width: 920px) {
+  .auth-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .brand-panel {
+    padding: 2.5rem 1.5rem;
+  }
+  .brand-logo {
+    font-size: 2.6rem;
+  }
+  .grid-2, .password-rules {
+    grid-template-columns: 1fr;
+  }
+}
